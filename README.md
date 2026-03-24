@@ -1,70 +1,76 @@
-# Getting Started with Create React App
+# Auth Context App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A lightweight and robust React application demonstrating authentication state management using React Context API and Hooks. It features protected routing, user session persistence via Local Storage, and a modern React 19 setup.
 
-## Available Scripts
+## ✨ Features
 
-In the project directory, you can run:
+- **Centralized Authentication State**: Managed via React's `Context API` (`AuthContext`).
+- **Custom React Hooks**: Simplified context consumption using the `useAuth` hook.
+- **Protected Routes**: Secure dashboard access using `react-router-dom` guarding against unauthenticated access.
+- **Persistent Sessions**: JWT tokens and user data are stored in `localStorage` to maintain sessions across browser reloads.
+- **Clean Architecture**: Separation of concerns with dedicated folders for contexts, hooks, pages, and components.
 
-### `npm start`
+## 🛠️ Technology Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **React SDK**: React 19.x
+- **Routing**: React Router DOM v7.x
+- **State Management**: React Context API
+- **Build Tool**: Create React App (react-scripts)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 📂 Project Structure
 
-### `npm test`
+```text
+src/
+├── components/   # Reusable UI components (e.g., Header)
+├── context/      # Context providers (e.g., AuthContext.js)
+├── hooks/        # Custom React hooks (e.g., useAuth.js)
+├── pages/        # Route components (e.g., Login, Dashboard)
+├── App.js        # Main application component & Routing setup
+└── index.js      # Application entry point
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🚀 Getting Started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js installed on your local machine.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Clone the repository or download the source code.
+2. Navigate to the project directory:
 
-### `npm run eject`
+   ```bash
+   cd auth-context-app
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. Install the dependencies:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+   ```bash
+   npm install
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Running the Application
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+To start the development server, run:
 
-## Learn More
+```bash
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The app will typically be available at [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 📄 Key Concepts
 
-### Code Splitting
+### `AuthContext`
+Provides the core state (`user`, `token`, `isAuthenticated`, `loading`) and methods (`login`, `logout`) to the entire application. It also handles retrieving stored credentials from `localStorage` on initial load.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### `useAuth` Custom Hook
+A cleanly abstracted way for any component to access the authentication state without needing to use `useContext(AuthContext)` directly everywhere.
 
-### Analyzing the Bundle Size
+### Protected Routing
+The dashboard route in `App.js` checks the `isAuthenticated` boolean. If `true`, the user accesses the `<Dashboard />`. If `false`, they are seamlessly redirected back to the login screen using `<Navigate to="/" />`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 📜 License
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is open-source and ready to be used as a boilerplate for your next React application.
